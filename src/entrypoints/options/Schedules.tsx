@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Check, Plus, Trash2 } from 'lucide-react'
 import {
   DAYS_OF_WEEK,
@@ -269,8 +269,8 @@ export function ScheduleForm({
   autoFocus = false,
 }: {
   draft: ScheduleDraft
-  /** Parent setState. Updaters chain, so several edits in one tick all stick. */
-  onChange: Dispatch<SetStateAction<ScheduleDraft>>
+  // An updater, not a snapshot: same-tick edits have to chain off the previous draft.
+  onChange: (update: (prev: ScheduleDraft) => ScheduleDraft) => void
   onCancel: () => void
   onSubmit: () => void
   submitLabel: string
