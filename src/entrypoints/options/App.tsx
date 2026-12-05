@@ -121,11 +121,11 @@ function App() {
                           ),
                         }))
                       }}
-                      onUpdate={(updated) => {
+                      onUpdate={(update) => {
                         updateSettings((s) => ({
                           ...s,
                           categories: s.categories.map((cat) =>
-                            cat.id === category.id ? updated : cat
+                            cat.id === category.id ? update(cat) : cat
                           ),
                         }))
                       }}
@@ -336,14 +336,14 @@ function Toggle({ checked, onChange }: { checked: boolean; onChange: () => void 
   )
 }
 
-function CategoryCard({
+export function CategoryCard({
   category,
   onToggle,
   onUpdate,
 }: {
   category: Category
   onToggle: () => void
-  onUpdate: (category: Category) => void
+  onUpdate: (update: (category: Category) => Category) => void
 }) {
   // Default-expanded when the category is enabled so the per-site checkboxes
   // are visible without an extra discovery click (the previous default-
@@ -356,11 +356,14 @@ function CategoryCard({
   const enabledCount = category.sites.length - disabledSites.length
 
   const handleToggleSite = (site: string) => {
-    const isDisabled = disabledSites.includes(site)
-    const newDisabledSites = isDisabled
-      ? disabledSites.filter((s) => s !== site)
-      : [...disabledSites, site]
-    onUpdate({ ...category, disabledSites: newDisabledSites })
+    onUpdate((prev) => {
+      const disabled = prev.disabledSites ?? []
+      const isDisabled = disabled.includes(site)
+      return {
+        ...prev,
+        disabledSites: isDisabled ? disabled.filter((s) => s !== site) : [...disabled, site],
+      }
+    })
   }
 
   return (
