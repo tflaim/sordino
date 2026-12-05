@@ -10,7 +10,7 @@
     "build:chrome": "wxt build -b chrome",
     "build:firefox": "wxt build -b firefox",
     "typecheck": "wxt prepare && tsc --noEmit",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && node scripts/check-service-worker.mjs",
     "format": "prettier --write .",
     "test": "vitest run",
     "check:content": "node scripts/check-content-script.mjs",
