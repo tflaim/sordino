@@ -1,13 +1,12 @@
 // Applies the store's desired-state effects to the browser. Idempotent: the
 // badge is set, and alarms are reconciled to exactly the desired set.
 import { browser } from 'wxt/browser'
-import type { BadgeShow, Effect } from '../effects'
+import { BADGE_TEXT, type BadgeShow, type Effect } from '../effects'
 
-// Empty text clears the badge: nothing to show when Sordino is not muting.
-const BADGE: Record<BadgeShow, { text: string; color: string }> = {
-  muting: { text: ' ', color: '#22c55e' },
-  paused: { text: 'II', color: '#eab308' },
-  off: { text: '', color: '#6b7280' },
+const BADGE_COLOR: Record<BadgeShow, string> = {
+  muting: '#22c55e',
+  paused: '#eab308',
+  off: '#6b7280',
 }
 
 export async function applyEffects(effects: Effect[]): Promise<void> {
@@ -15,9 +14,8 @@ export async function applyEffects(effects: Effect[]): Promise<void> {
     try {
       switch (effect.kind) {
         case 'badge': {
-          const { text, color } = BADGE[effect.show]
-          await browser.action.setBadgeText({ text })
-          await browser.action.setBadgeBackgroundColor({ color })
+          await browser.action.setBadgeText({ text: BADGE_TEXT[effect.show] })
+          await browser.action.setBadgeBackgroundColor({ color: BADGE_COLOR[effect.show] })
           break
         }
         case 'alarms': {

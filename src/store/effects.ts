@@ -7,6 +7,12 @@ import type { StateDoc } from './docs'
 export type BadgeShow = MutingShow
 export type AlarmName = 'muting-change'
 
+export const BADGE_TEXT: Record<BadgeShow, string> = {
+  muting: ' ',
+  paused: 'II',
+  off: '',
+}
+
 export type Effect =
   | { kind: 'badge'; show: BadgeShow }
   /** The full set of future alarms; any other alarm is cleared. */
