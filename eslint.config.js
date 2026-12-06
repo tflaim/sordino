@@ -3,6 +3,7 @@ import prettier from 'eslint-config-prettier'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
+import noStaleSnapshotUpdate from './eslint/no-stale-snapshot-update.js'
 
 export default tseslint.config(
   { ignores: ['.output/', '.wxt/', 'node_modules/', '.agents/', '.claude/'] },
@@ -15,6 +16,11 @@ export default tseslint.config(
   {
     files: ['src/**/*.tsx'],
     extends: [reactHooks.configs.flat.recommended],
+  },
+  {
+    files: ['src/**/*.tsx'],
+    plugins: { sordino: { rules: { 'no-stale-snapshot-update': noStaleSnapshotUpdate } } },
+    rules: { 'sordino/no-stale-snapshot-update': 'error' },
   },
   {
     // Only the background writes storage (ADR-0004): every other context gets
